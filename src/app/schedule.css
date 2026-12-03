@@ -1,0 +1,337 @@
+.schedule {
+  position: relative;
+  overflow: hidden;
+  background: var(--maroon);
+  color: #fff;
+}
+
+.schedule::before,
+.schedule::after {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  content: "";
+}
+
+.schedule::before {
+  bottom: -360px;
+  left: -240px;
+  width: 760px;
+  height: 560px;
+  background: rgba(255, 255, 255, 0.07);
+  transform: rotate(24deg);
+}
+
+.schedule::after {
+  top: -390px;
+  right: -200px;
+  width: 760px;
+  height: 650px;
+  background: rgba(40, 20, 25, 0.08);
+  transform: rotate(-24deg);
+}
+
+.schedule > .container {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 100%;
+  max-width: none;
+  grid-template-columns: minmax(0, 36%) minmax(0, 64%);
+  margin: 0;
+}
+
+.schedule .schedule-copy {
+  position: relative;
+  display: flex;
+  min-height: 440px;
+  flex-direction: column;
+  justify-content: center;
+  padding: 36px 48px 36px 72px;
+  border-right: 1px solid rgba(255, 255, 255, 0.42);
+}
+
+.schedule .schedule-copy h2 {
+  max-width: 500px;
+  color: #fff;
+  font-size: clamp(52px, 4.4vw, 74px);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 1.08;
+}
+
+.schedule .schedule-copy h2::after {
+  display: block;
+  width: 112px;
+  height: 4px;
+  margin-top: 30px;
+  border-radius: 4px;
+  background: #fff;
+  content: "";
+}
+
+.schedule .schedule-copy > p {
+  max-width: 440px;
+  margin-top: 28px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: clamp(18px, 1.4vw, 23px);
+  line-height: 1.55;
+}
+
+.schedule .schedule-panel {
+  min-width: 0;
+  padding: 28px 54px;
+}
+
+.schedule .schedule-tabs {
+  display: flex;
+  width: fit-content;
+  margin-inline: 0;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.schedule .schedule-tabs button {
+  min-width: 160px;
+  min-height: 58px;
+  padding: 12px 26px;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.schedule .schedule-tabs button.active {
+  background: var(--ivory);
+  color: var(--maroon);
+}
+
+.schedule .schedule-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.schedule .schedule-row {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  min-height: 104px;
+  padding: 18px 24px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.schedule .schedule-date {
+  padding-right: 22px;
+  border-right: 1px solid rgba(255, 255, 255, 0.62);
+}
+
+.schedule .schedule-date strong {
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.schedule .schedule-date time {
+  margin-top: 5px;
+  color: #fff;
+  font-size: 21px;
+}
+
+.schedule .schedule-session > strong {
+  font-size: clamp(18px, 1.5vw, 24px);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.schedule .schedule-session > span {
+  margin-top: 5px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: clamp(16px, 1.3vw, 20px);
+}
+
+.schedule .schedule-row > button {
+  min-height: 56px;
+  padding: 12px 24px;
+  background: var(--ivory);
+  color: var(--maroon);
+  font-size: 21px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.schedule .schedule-note {
+  gap: 10px;
+  margin-top: 26px;
+  color: #fff;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+@media (min-width: 901px) and (max-height: 800px) {
+  .schedule .schedule-copy {
+    min-height: 360px;
+    padding-left: 42px;
+  }
+
+  .schedule .schedule-copy h2 {
+    font-size: 56px;
+  }
+
+  .schedule .schedule-copy h2::after {
+    margin-top: 20px;
+  }
+
+  .schedule .schedule-copy > p {
+    margin-top: 20px;
+    font-size: 18px;
+  }
+
+  .schedule .schedule-panel {
+    padding-block: 18px;
+  }
+
+  .schedule .schedule-tabs button {
+    min-height: 48px;
+    font-size: 18px;
+  }
+
+  .schedule .schedule-list {
+    margin-top: 20px;
+  }
+
+  .schedule .schedule-row {
+    min-height: 82px;
+    padding-block: 12px;
+  }
+
+  .schedule .schedule-date strong {
+    font-size: 32px;
+  }
+
+  .schedule .schedule-row > button {
+    min-height: 48px;
+    font-size: 18px;
+  }
+
+  .schedule .schedule-note {
+    margin-top: 16px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 1200px) and (min-width: 901px) {
+  .schedule > .container {
+    grid-template-columns: minmax(0, 34%) minmax(0, 66%);
+  }
+
+  .schedule .schedule-copy {
+    padding-left: 34px;
+    padding-right: 28px;
+  }
+
+  .schedule .schedule-panel {
+    padding-inline: 30px;
+  }
+
+  .schedule .schedule-row {
+    grid-template-columns: 95px minmax(0, 1fr) auto;
+    gap: 16px;
+    padding-inline: 18px;
+  }
+
+  .schedule .schedule-tabs button {
+    min-width: 130px;
+  }
+}
+
+@media (max-width: 900px) {
+  .schedule > .container {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule .schedule-copy {
+    min-height: 0;
+    padding: 32px 24px;
+    border-right: 0;
+  }
+
+  .schedule .schedule-copy h2 {
+    font-size: 52px;
+  }
+
+  .schedule .schedule-copy > p {
+    font-size: 18px;
+  }
+
+  .schedule .schedule-panel {
+    padding: 24px;
+  }
+
+  .schedule .schedule-row {
+    grid-template-columns: 90px minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .schedule .schedule-copy {
+    padding-inline: 16px;
+  }
+
+  .schedule .schedule-copy h2 {
+    font-size: 34px;
+  }
+
+  .schedule .schedule-copy > p {
+    font-size: 16px;
+  }
+
+  .schedule .schedule-panel {
+    padding: 16px;
+  }
+
+  .schedule .schedule-tabs button {
+    min-width: 0;
+    flex: 1;
+    padding-inline: 18px;
+    font-size: 16px;
+  }
+
+  .schedule .schedule-row {
+    grid-template-columns: 58px minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .schedule .schedule-date {
+    padding-right: 10px;
+  }
+
+  .schedule .schedule-date strong {
+    font-size: 27px;
+  }
+
+  .schedule .schedule-date time,
+  .schedule .schedule-session > span,
+  .schedule .schedule-note {
+    font-size: 16px;
+  }
+
+  .schedule .schedule-session > strong {
+    font-size: 16px;
+  }
+
+  .schedule .schedule-row > button {
+    min-height: 48px;
+    padding-inline: 14px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .schedule .schedule-copy h2 {
+    font-size: 30px;
+  }
+}

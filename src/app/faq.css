@@ -1,0 +1,251 @@
+.faq {
+  position: relative;
+  overflow: hidden;
+  background: var(--ivory);
+}
+
+.faq.section {
+  padding-block: 24px;
+}
+
+.faq::before {
+  position: absolute;
+  top: -260px;
+  right: -170px;
+  width: 720px;
+  height: 500px;
+  border-radius: 50%;
+  background: #eee5dc;
+  content: "";
+  transform: rotate(22deg);
+}
+
+.faq > .container {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: calc(100% - 52px);
+  max-width: none;
+  grid-template-columns: minmax(400px, 0.53fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  margin-inline: 26px;
+}
+
+.faq .faq-panel {
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+  display: flex;
+  width: 100%;
+  height: calc(100svh - var(--header-height) - 72px);
+  min-height: 560px;
+  max-height: none;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 32px 36px;
+  border-radius: 28px;
+  background: var(--maroon-dark);
+  color: #fff;
+  isolation: isolate;
+}
+
+.faq .faq-visual {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  min-height: 0;
+  margin: 0;
+  border-radius: 0;
+}
+
+.faq .faq-visual img {
+  object-fit: cover;
+  object-position: 48% center;
+}
+
+.faq .faq-panel::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgba(77, 15, 34, 0.98) 0%, rgba(77, 15, 34, 0.82) 36%, rgba(77, 15, 34, 0.04) 72%);
+  content: "";
+  pointer-events: none;
+}
+
+.faq .faq-panel h2 {
+  position: relative;
+  max-width: 10ch;
+  color: var(--ivory);
+  font-family: var(--font-kodchasan), sans-serif;
+  font-size: clamp(52px, 4vw, 68px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.faq .faq-panel > p {
+  position: relative;
+  margin-top: 16px;
+  margin-bottom: 20px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(18px, 1.3vw, 22px);
+  line-height: 1.5;
+}
+
+.faq .faq-panel > .button {
+  position: relative;
+  min-height: 56px;
+  align-self: flex-start;
+  padding: 14px 24px;
+  background: var(--ivory);
+  color: var(--maroon-dark);
+  font-size: 18px;
+}
+
+.faq .faq-list {
+  display: grid;
+  align-content: center;
+  gap: 14px;
+}
+
+.faq .faq-item {
+  overflow: hidden;
+  border: 1px solid #cfc2b8;
+  border-radius: 14px;
+  background: #fbf8f3;
+}
+
+.faq .faq-item.open {
+  border-color: var(--maroon);
+  background: #f4e7e5;
+}
+
+.faq .faq-item h3 > button {
+  min-height: 70px;
+  gap: 24px;
+  padding: 18px 24px;
+  color: var(--ink);
+  font-size: clamp(18px, 1.45vw, 24px);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.faq .faq-item.open h3 > button,
+.faq .faq-item h3 svg {
+  color: var(--maroon-dark);
+}
+
+.faq .faq-answer p {
+  max-width: 80ch;
+  padding: 0 24px 20px;
+  color: var(--ink);
+  font-size: clamp(16px, 1.2vw, 20px);
+  line-height: 1.55;
+}
+
+@media (min-width: 901px) and (max-height: 800px) {
+  .faq.section {
+    padding-block: 16px;
+  }
+
+  .faq .faq-panel {
+    height: calc(100svh - var(--header-height) - 48px);
+    min-height: 520px;
+    padding: 26px 28px;
+  }
+
+  .faq .faq-panel h2 {
+    font-size: 52px;
+  }
+
+  .faq .faq-panel > p {
+    font-size: 18px;
+  }
+
+  .faq .faq-list {
+    gap: 8px;
+  }
+
+  .faq .faq-item h3 > button {
+    min-height: 56px;
+    padding: 14px 18px;
+    font-size: 18px;
+  }
+
+  .faq .faq-answer p {
+    padding: 0 18px 16px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 901px) {
+  .faq > .container {
+    width: calc(100% - 40px);
+    grid-template-columns: minmax(360px, 0.53fr) minmax(0, 1fr);
+    gap: 20px;
+    margin-inline: 20px;
+  }
+
+  .faq .faq-panel {
+    padding-inline: 26px;
+  }
+}
+
+@media (max-width: 900px) {
+  .faq > .container {
+    width: calc(100% - 48px);
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-inline: 24px;
+  }
+
+  .faq .faq-panel {
+    position: relative;
+    top: auto;
+    height: 620px;
+    min-height: 0;
+  }
+
+  .faq .faq-list {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .faq > .container {
+    width: calc(100% - 32px);
+    margin-inline: 16px;
+  }
+
+  .faq .faq-panel {
+    height: 560px;
+    padding: 26px 24px;
+    border-radius: 22px;
+  }
+
+  .faq .faq-panel h2 {
+    font-size: 52px;
+  }
+
+  .faq .faq-panel > p {
+    font-size: 16px;
+  }
+
+  .faq .faq-item h3 > button {
+    min-height: 64px;
+    padding: 16px;
+    font-size: 18px;
+  }
+
+  .faq .faq-answer p {
+    padding: 0 16px 18px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .faq .faq-panel h2 {
+    font-size: 46px;
+  }
+}
